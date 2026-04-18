@@ -2,12 +2,14 @@ version: '3.8'
 
 services:
   backend:
-    build: ./backend
-    # Montujemy pliki lokalne do kontenera - dzięki temu zmiany w kodzie aktualizują się od razu
-    volumes:
-      - ./backend:/app
-    ports:
-      - "8000:8000"
+      build: ./backend
+      volumes:
+        - ./backend:/app
+        - ./apps:/app/apps  # Montujemy folder apps do środka kontenera backendu
+      environment:
+        - PYTHONPATH=/app
+      ports:
+        - "8000:8000"
 
   frontend:
     build: ./frontend
